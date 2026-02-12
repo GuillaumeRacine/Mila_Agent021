@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GuillaumeRacine/Mila_Agent021/schemas/artifact.schema.json",
+  "title": "Artifact",
+  "description": "Evidence or deliverable linked to a project",
+  "type": "object",
+  "required": ["artifact_id", "project_id", "type", "uri", "created_at"],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique artifact identifier"
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Parent project reference"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "note",
+        "interview",
+        "transcript",
+        "mock",
+        "prototype_link",
+        "dataset",
+        "analysis",
+        "metric_snapshot"
+      ],
+      "description": "What kind of artifact this is"
+    },
+    "uri": {
+      "type": "string",
+      "description": "Location of the artifact (file path, URL, or reference)"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["JTBD", "5whys", "lean_canvas", "prototype", "interview", "pricing", "technical", "competitive"]
+      },
+      "description": "Framework and topic tags"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this artifact was created (ISO 8601)"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GuillaumeRacine/Mila_Agent021/schemas/project.schema.json",
+  "title": "Project",
+  "description": "Top-level container for a product discovery project",
+  "type": "object",
+  "required": ["project_id", "title", "owner", "context", "double_diamond_stage", "pillars", "updated_at"],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique project identifier"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable project name"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Primary researcher or team lead"
+    },
+    "context": {
+      "type": "object",
+      "required": ["research_origin", "domain"],
+      "properties": {
+        "research_origin": {
+          "type": "string",
+          "enum": ["paper", "hunch", "prototype", "observation"],
+          "description": "How the idea originated"
+        },
+        "domain": {
+          "type": "string",
+          "description": "Research or industry domain"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["time", "data", "regulatory", "compute", "privacy"]
+          },
+          "description": "Known constraints on the project"
+        },
+        "stakeholders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "email": { "type": "string", "format": "email" },
+              "role": { "type": "string" }
+            },
+            "required": ["name", "role"]
+          },
+          "description": "People involved in this project"
+        }
+      }
+    },
+    "double_diamond_stage": {
+      "type": "string",
+      "enum": ["discover", "define", "develop", "deliver"],
+      "description": "Current stage in the Double Diamond framework"
+    },
+    "pillars": {
+      "type": "object",
+      "required": ["desirability", "viability", "feasibility"],
+      "properties": {
+        "desirability": { "$ref": "#/$defs/pillar_score" },
+        "viability": { "$ref": "#/$defs/pillar_score" },
+        "feasibility": { "$ref": "#/$defs/pillar_score" }
+      },
+      "description": "DVF scoring pillars"
+    },
+    "top_risks": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "References to top-priority assumption IDs"
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "References to decision log entry IDs"
+    },
+    "experiments": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "References to experiment IDs"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "References to artifact IDs"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modification timestamp (ISO 8601)"
+    }
+  },
+  "$defs": {
+    "pillar_score": {
+      "type": "object",
+      "required": ["score", "confidence"],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Current evidence direction (0-100)"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Evidence quality and sample strength (0-1)"
+        }
+      }
+    }
+  }
+}

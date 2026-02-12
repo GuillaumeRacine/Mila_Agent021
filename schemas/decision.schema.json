@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GuillaumeRacine/Mila_Agent021/schemas/decision.schema.json",
+  "title": "Decision",
+  "description": "A human decision log entry made at a checkpoint",
+  "type": "object",
+  "required": ["decision_id", "project_id", "trigger", "decision", "rationale", "owner", "timestamp"],
+  "properties": {
+    "decision_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique decision identifier"
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Parent project reference"
+    },
+    "trigger": {
+      "type": "string",
+      "enum": ["experiment_complete", "checkpoint", "manual"],
+      "description": "What triggered this decision point"
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["persevere", "pivot", "pause", "kill"],
+      "description": "The human decision"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why this decision was made (required, must be substantive)"
+    },
+    "based_on": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "References to experiment and assumption IDs that informed this"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Person who made the decision"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the decision was made (ISO 8601)"
+    }
+  }
+}

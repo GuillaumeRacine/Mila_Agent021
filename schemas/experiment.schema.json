@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GuillaumeRacine/Mila_Agent021/schemas/experiment.schema.json",
+  "title": "Experiment",
+  "description": "A pre-registered experiment specification with success criteria",
+  "type": "object",
+  "required": ["experiment_id", "project_id", "assumption_id", "type", "hypothesis", "minimum_test_vehicle", "protocol", "success_criteria"],
+  "properties": {
+    "experiment_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique experiment identifier"
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Parent project reference"
+    },
+    "assumption_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The assumption this experiment tests"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "interview",
+        "survey",
+        "landing_page",
+        "concierge",
+        "wizard_of_oz",
+        "prototype",
+        "bench_test",
+        "simulation",
+        "pricing_test"
+      ],
+      "description": "Experiment method type"
+    },
+    "hypothesis": {
+      "type": "string",
+      "description": "Structured as: 'If [action], then [outcome] because [mechanism]'"
+    },
+    "minimum_test_vehicle": {
+      "type": "object",
+      "required": ["artifact_type", "scope"],
+      "properties": {
+        "artifact_type": {
+          "type": "string",
+          "enum": ["mock", "prototype", "script", "demo", "doc", "simulation"],
+          "description": "Type of minimum artifact to build"
+        },
+        "scope": {
+          "type": "string",
+          "description": "Minimum spec description of what to build"
+        },
+        "build_tasks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Task breakdown for building the test vehicle"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "How the experiment will be run"
+        },
+        "sample": {
+          "type": "object",
+          "properties": {
+            "target_n": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Target number of participants/data points"
+            },
+            "recruiting_plan": {
+              "type": "string",
+              "description": "How participants will be recruited"
+            }
+          }
+        },
+        "timeline_days": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Expected duration in days"
+        }
+      }
+    },
+    "success_criteria": {
+      "type": "object",
+      "required": ["success", "fail", "ambiguous"],
+      "properties": {
+        "success": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Criteria that indicate the hypothesis is supported"
+        },
+        "fail": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Criteria that indicate the hypothesis is rejected"
+        },
+        "ambiguous": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "What to do if signals are mixed or weak"
+        }
+      }
+    },
+    "data_capture": {
+      "type": "object",
+      "properties": {
+        "what_to_log": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Types of data to capture"
+        },
+        "where": {
+          "type": "string",
+          "enum": ["notion", "md", "db"],
+          "description": "Storage location for captured data"
+        },
+        "privacy": {
+          "type": "string",
+          "description": "Privacy rules for this data"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "running", "complete"],
+          "description": "Execution status"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["success", "fail", "ambiguous"],
+          "description": "Result against pre-registered criteria"
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "format": "uuid" },
+          "description": "References to evidence artifacts"
+        },
+        "summary": {
+          "type": "string",
+          "description": "Human-readable summary of findings"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence in the outcome (0-1)"
+        }
+      }
+    }
+  }
+}

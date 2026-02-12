@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GuillaumeRacine/Mila_Agent021/schemas/assumption.schema.json",
+  "title": "Assumption",
+  "description": "A testable belief (risk item) tagged to a DVF pillar",
+  "type": "object",
+  "required": ["assumption_id", "project_id", "pillar", "statement", "why_it_matters", "risk_level", "status"],
+  "properties": {
+    "assumption_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique assumption identifier"
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Parent project reference"
+    },
+    "pillar": {
+      "type": "string",
+      "enum": ["desirability", "viability", "feasibility"],
+      "description": "Which DVF pillar this assumption belongs to"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The assumption phrased as 'We believe that ...'"
+    },
+    "why_it_matters": {
+      "type": "string",
+      "description": "Impact if false: 'If wrong, then ...'"
+    },
+    "evidence_so_far": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "References to artifact IDs supporting or refuting this"
+    },
+    "risk_level": {
+      "type": "object",
+      "required": ["impact", "uncertainty", "priority"],
+      "properties": {
+        "impact": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "How damaging if this assumption is wrong (1-5)"
+        },
+        "uncertainty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "How little evidence we have (1-5)"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25,
+          "description": "impact * uncertainty (or weighted)"
+        }
+      }
+    },
+    "test_plan": {
+      "type": "object",
+      "properties": {
+        "experiment_id": {
+          "type": ["string", "null"],
+          "description": "Reference to the experiment testing this assumption"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["untested", "testing", "supported", "rejected", "inconclusive"],
+      "description": "Current status of this assumption"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-form notes and context"
+    }
+  }
+}
