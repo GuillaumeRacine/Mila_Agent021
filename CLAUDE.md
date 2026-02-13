@@ -87,6 +87,24 @@ Five phases, each defined in `workflows/`:
 
 ---
 
+## Framework Agents
+
+Role agents own **what to do**. Framework agents own **how to think about it**. Each framework agent knows when it's most valuable in the discovery journey and how it collaborates with role agents.
+
+| Framework | File | Lens |
+|-----------|------|------|
+| Double Diamond | `agents/frameworks/double_diamond.md` | Diverge/converge stage discipline |
+| JTBD | `agents/frameworks/jtbd.md` | "What progress is the user making?" |
+| Five Whys | `agents/frameworks/five_whys.md` | Root-cause analysis, assumption stress-testing |
+| DVF Scoring | `agents/frameworks/dvf_scoring.md` | Three-pillar balanced evaluation |
+| Lean Canvas | `agents/frameworks/lean_canvas.md` | One-page business model with unknowns |
+| Risk Matrix | `agents/frameworks/risk_matrix.md` | Impact x Uncertainty prioritization |
+| CEO Coaching | `agents/frameworks/ceo_coaching.md` | Personal operating system (Mochary Method) |
+
+Framework agents have a "Source Material" section for enrichment with books/references.
+
+---
+
 ## Scoring Model
 
 ### DVF Pillars (0-100 score + 0-1 confidence)
